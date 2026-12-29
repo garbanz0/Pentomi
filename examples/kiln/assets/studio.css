@@ -1,0 +1,66 @@
+body {
+  margin: 0 auto;
+  padding: 0 6vw 3rem;
+  max-width: 1100px;
+  color: #2c261c;
+  background: #faf6ed;
+  font: 18px/1.5 "Avenir Next", sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid;
+  padding: 20px 0;
+  margin-bottom: 36px;
+}
+strong { font: bold 38px Georgia, serif; letter-spacing: -2px }
+a { color: inherit; text-underline-offset: 4px }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center }
+figure {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 1;
+  background: linear-gradient(170deg, #e7dccc 62%, #dea38b 62%);
+}
+.cup {
+  position: relative;
+  width: 52%;
+  aspect-ratio: 1.25;
+  border-radius: 50% 50% 46% 46% / 16% 16% 24% 24%;
+  background: linear-gradient(100deg, #628974, #416753 45%, #193829);
+  box-shadow: 0 12px 0 -6px #935237, 14px 36px 26px -22px #713a25;
+}
+.cup::before {
+  content: "";
+  position: absolute;
+  inset: 2% 2% 70%;
+  border-radius: 50%;
+  background: linear-gradient(110deg, #132d21, #537d64);
+}
+article { max-width: 400px }
+small { text-transform: uppercase; letter-spacing: 2px; font-size: 13px }
+h1 { margin: 12px 0; font: 68px/1 Georgia, serif; letter-spacing: -3px }
+#finish { font-weight: 600 }
+.action {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 26px;
+  background: #223d31;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.action:disabled { opacity: .5; cursor: default }
+#next { display: inline-block }
+#next a { color: #223d31; background: transparent }
+@media (max-width: 640px) {
+  main { grid-template-columns: 1fr }
+  header { padding: 12px 0; margin-bottom: 20px }
+  figure { aspect-ratio: 1.8 }
+  .cup { width: 42% }
+  h1 { font-size: 48px }
+  .action { padding: 12px 18px }
+}

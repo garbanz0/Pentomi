@@ -1,0 +1,21 @@
+name: Feature request
+description: Describe a task that Pentomi could make easier.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use an example you can share publicly. For a possible vulnerability, follow the [security policy](https://github.com/garbanz0/Pentomi/security/policy).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Which project type are you using, and where does the current workflow get in your way?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you know it worked?
+      description: Give a small example. If a file changes, describe what should stay untouched.
+    validations:
+      required: true

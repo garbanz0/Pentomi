@@ -1,0 +1,66 @@
+name: Pentomi checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Source and Mac archive
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      CI: '1'
+      RUSTUP_TOOLCHAIN: '1.93.1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reject tracked local files
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=$(git ls-files --cached --ignored --exclude-from=.gitignore -z | tr -cd '\000' | wc -c)
+          if (( count != 0 )); then
+            echo "A tracked path matches the project's ignore rules. Review it locally."
+            exit 1
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Verify the Mac toolchain
+        shell: bash
+        run: |
+          test "$(uname -m)" = arm64
+          node -p 'process.version + " " + process.arch'
+          node -e 'if (process.version !== "v22.24.0" || process.arch !== "arm64") process.exit(1)'
+          npm --version
+          git --version
+          "$(xcode-select --print-path)/usr/bin/git" --no-lazy-fetch --version
+          xcrun --show-sdk-version
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          rustc --version --verbose
+          cargo --version
+          rustc --version | grep -F "rustc $RUSTUP_TOOLCHAIN "
+          rustc --version --verbose | grep -Fx 'host: aarch64-apple-darwin'
+      - name: Install locked dependencies and Chromium
+        run: |
+          npm ci
+          ./node_modules/.bin/playwright install chromium --only-shell
+          cargo fetch --locked --target aarch64-apple-darwin --manifest-path crates/engine/Cargo.toml
+      - name: Check types, production build, Rust, integrations and browser behaviour
+        run: npm run check
+      - name: Build a local Mac app and test the extracted archive
+        run: |
+          npm run package:mac
+          npm run test:archive

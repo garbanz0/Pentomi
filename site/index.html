@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Pentomi · Rewind a design on your Mac</title>
+  <meta name="description" content="Preview and restore an earlier style without losing today’s behaviour. A local, open source Mac app for React and static websites.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dial.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="36">Pentomi</a>
+    <nav aria-label="Main">
+      <a href="#watch">Walkthrough</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/garbanz0/Pentomi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><span></span> Open source Mac app</div>
+        <h1>Rewind the look.<br><em>Keep the click.</em></h1>
+        <p>Point at a button and turn back the dial. Restore its earlier style while keeping the code that makes it work.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/garbanz0/Pentomi/releases/download/v0.9.0-beta.10/Pentomi-0.9.0-beta.10-arm64.dmg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Download for Mac
+          </a>
+          <a class="text" href="https://github.com/garbanz0/Pentomi#build-from-source">Build from source ↗</a>
+        </div>
+        <p class="meta">Free beta 0.9.0 · Apple silicon · macOS 14+</p>
+      </div>
+      <section class="instrument" aria-label="Interactive style example">
+        <div class="bar"><span>Button example</span><output id="count" aria-live="polite">Bag (0)</output></div>
+        <div class="dial">
+          <div id="ring" role="slider" tabindex="0" aria-label="Preview a button style" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-describedby="instructions"></div>
+          <button id="add" data-save="3">Add to bag</button>
+        </div>
+        <div class="scrub">
+          <button id="back" aria-label="Previous style">←</button>
+          <output id="version">3 of 3 · Current</output>
+          <button id="next" aria-label="Next style" disabled>→</button>
+        </div>
+        <p id="instructions">Drag the ring or use the arrows. Try the button.</p>
+      </section>
+    </section>
+    <section class="movie" id="watch">
+      <div>
+        <div class="eyebrow">Inside Pentomi</div>
+        <h2>One button, <br>two pages.</h2>
+        <p>Watch a shared style change in Kiln, a two-page shop. Preview affects one button. The review shows where a restore will apply.</p>
+        <p>After the change, the bag still adds up. Undo brings back the exact CSS.</p>
+        <a class="text" href="https://github.com/garbanz0/Pentomi/blob/v0.9.0-beta.10/site/walkthrough.md">Read the walkthrough ↗</a>
+      </div>
+      <video controls playsinline preload="none" width="1440" height="900" poster="poster.jpg" aria-label="Silent walkthrough with captions showing a restore and undo in Kiln">
+        <source src="walkthrough.mp4" type="video/mp4">
+        <a href="walkthrough.mp4">Download the silent walkthrough</a>
+      </video>
+    </section>
+    <section class="start" id="install">
+      <h2>Try your first rewind.</h2>
+      <div>
+        <h3>Start with the demo</h3>
+        <p>Compare the installer’s SHA-256 with the <a href="https://github.com/garbanz0/Pentomi/releases/tag/v0.9.0-beta.10">release notes</a>. Open <strong>Start Here.html</strong>, drag Pentomi into Applications and eject the disk. Choose <strong>Try Sonora</strong>, then <strong>Inspect</strong> the play button and press ←.</p>
+        <h3>Open a project you trust</h3>
+        <p>Choose a static folder with <code>index.html</code> and local CSS, or a React 19 project using Vite 8, Tailwind 4 and TSX. Import earlier designs from local Git or record new saves. Your project’s scripts still run.</p>
+        <h3>Review before you restore</h3>
+        <p>Save your editor changes first. Confirming writes to a real file and can change every use of a shared rule. Test on a copy and check the diff. See <a href="https://github.com/garbanz0/Pentomi#what-works">supported styles and limits</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="24" height="27">Pentomi</a>
+    <nav aria-label="Project">
+      <a href="https://github.com/garbanz0/Pentomi/blob/v0.9.0-beta.10/LICENSE">Licence</a>
+      <a href="https://github.com/garbanz0/Pentomi/blob/v0.9.0-beta.10/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/garbanz0/Pentomi/security/policy">Security</a>
+    </nav>
+  </footer>
+</body>
+</html>

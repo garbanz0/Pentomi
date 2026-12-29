@@ -1,0 +1,44 @@
+{
+  "name": "pentomi",
+  "private": true,
+  "license": "MPL-2.0",
+  "workspaces": [
+    "apps/playground",
+    "packages/vite-plugin"
+  ],
+  "engines": {
+    "node": ">=22.24.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @pentomi/playground --",
+    "demo": "node scripts/rewind-demo.mjs",
+    "connect": "tsx scripts/connect.ts",
+    "package:mac": "node scripts/package-mac.mjs",
+    "beta:build": "node scripts/package-mac.mjs --handoff",
+    "beta:dmg": "node scripts/beta-dmg.mjs",
+    "test:handoff": "node scripts/verify-handoff.mjs",
+    "test:archive": "node scripts/check-mac.mjs",
+    "perf:mac": "node scripts/performance.mjs",
+    "test:mac": "PENTOMI_TEST_BUNDLE=\"$PWD/dist/Pentomi.app\" node --test --test-concurrency=1 tests/desktop*.test.mjs tests/mac-ui.test.mjs",
+    "build": "npm run build -w @pentomi/playground",
+    "typecheck": "npm run typecheck -w @pentomi/playground && tsc --noEmit -p packages/vite-plugin && tsc --noEmit",
+    "preview": "npm run preview -w @pentomi/playground --",
+    "test": "cargo test --locked --manifest-path crates/engine/Cargo.toml && tsx --test tests/source/*.test.ts && node --test --test-concurrency=1 tests/restore.test.mjs tests/write.test.mjs tests/history.test.mjs tests/gallery.test.mjs tests/dial-turn.test.mjs tests/space-compare.test.mjs tests/external.test.mjs tests/shared-safety.test.mjs tests/target-sampling.test.mjs tests/git*.test.mjs tests/helpers.test.mjs tests/restart.test.mjs tests/desktop*.test.mjs tests/site-*.test.mjs tests/mac-ui.test.mjs tests/beta-guide.test.mjs && playwright test",
+    "check": "node scripts/site-dial.mjs --check && npm run typecheck && npm run build && node --test tests/production.test.mjs && npm test"
+  },
+  "devDependencies": {
+    "@csstools/selector-specificity": "6.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
+    "clsx": "2.1.1",
+    "css-select": "7.0.0",
+    "css-tree": "3.2.1",
+    "esbuild": "0.28.2",
+    "parse5": "8.1.1",
+    "parse5-htmlparser2-tree-adapter": "8.0.2",
+    "postcss": "8.5.35",
+    "postcss-selector-parser": "7.2.1",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  }
+}

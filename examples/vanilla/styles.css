@@ -1,0 +1,94 @@
+:root {
+  --ink: #201841;
+  --blue: #4b37df;
+  --paper: #faf9f5;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0 }
+.wrap { width: min(90%, 940px); margin: auto }
+header { color: var(--paper); background: var(--blue); overflow: hidden }
+header .wrap { position: relative; padding: 36px 0 44px }
+.venue { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -.05em }
+h1 { margin: 54px 0 16px; font-size: clamp(41px, 10.5vw, 110px); font-weight: 700; letter-spacing: -.022em; line-height: .94 }
+header p { font-size: clamp(14px, 2vw, 18px); font-weight: 500 }
+
+/* A vinyl record and a sunset label, drawn entirely in CSS. */
+.record {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-44%);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(closest-side, transparent 0 3px, #faf9f51c 3px 4px),
+    repeating-conic-gradient(from 15deg, #16122a 0deg, #504879 45deg, #16122a 65deg 180deg);
+  box-shadow: inset 0 0 0 8px #151123;
+}
+.record::before {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--blue) 7%, transparent 8%),
+    repeating-linear-gradient(transparent 0 6px, var(--ink) 6px 9px) bottom / 100% 47% no-repeat,
+    radial-gradient(circle closest-side at 50% 44%, #ffe98c 70%, transparent 71%) top / 100% 72% no-repeat,
+    #ff926e;
+  box-shadow: 0 0 0 12px #141025;
+}
+
+.summary, article { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px) }
+.summary { justify-content: space-between; margin-top: 38px; padding-bottom: 14px; border-bottom: 2px solid }
+h2 { font-size: 20px; letter-spacing: -.04em }
+output, time { font-family: Menlo, monospace; font-size: 14px }
+article { padding: 20px 0; border-bottom: 1px solid #20184133 }
+time { text-align: center; text-transform: uppercase; letter-spacing: .08em }
+time b { display: block; font: 700 26px "Avenir Next", sans-serif; letter-spacing: -.05em }
+.art { width: 76px; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden }
+.art::before { content: ""; width: 76%; aspect-ratio: 1; border-radius: 50% }
+.sunrise::before { background: var(--ink); mask: linear-gradient(black 49%, transparent 49% 55%, black 55%) }
+.orbit::before { background: repeating-radial-gradient(closest-side, var(--ink) 0 4px, transparent 4px 8px) }
+.pulse::before { width: 160%; border-radius: 0; background: repeating-linear-gradient(60deg, var(--ink) 0 8px, transparent 8px 16px) }
+h3 { font-size: clamp(19px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em }
+article p { margin-top: 4px; color: #5a566e }
+.save {
+  margin-left: auto;
+  min-width: 112px;
+  padding: 12px;
+  border: 1px solid var(--blue);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--blue);
+  font: 600 16px "Avenir Next", sans-serif;
+  cursor: pointer;
+}
+.save::before { content: "+ " }
+.save:hover { background: #ebe8ff }
+.save[aria-pressed="true"] { color: var(--paper); background: var(--blue) }
+.save[aria-pressed="true"]::before { content: "✓ " }
+.save:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
+
+@media (max-width: 650px) {
+  header .wrap { padding: 24px 0 30px }
+  .record { width: 62%; right: -27%; transform: translateY(-66%) }
+  .summary { margin-top: 26px }
+  .art { width: 48px }
+  time, output, article p { font-size: 12px }
+  time b { font-size: 21px }
+  .save { min-width: 82px; min-height: 44px; padding: 8px; font-size: 14px }
+}
+
+@media (max-width: 360px) {
+  article { gap: 10px }
+  .art { width: 36px }
+  h3 { font-size: 17px }
+}
